@@ -55,8 +55,6 @@
     .hero::after{content:"";position:absolute;left:-260px;bottom:-460px;width:650px;height:650px;border-radius:50%;background:#ffeaf4;pointer-events:none}
     .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;gap:16px;min-height:720px;align-items:center;padding-block:76px 105px}
     .hero-copy{position:relative;z-index:2;padding-right:18px}
-    .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#5f569f;margin-bottom:23px}
-    .hero-eyebrow span{width:8px;height:8px;border-radius:50%;background:var(--pink)}
     .hero h1{font:800 clamp(56px,5.95vw,91px)/1.05 var(--display);letter-spacing:-.075em;margin:0;max-width:760px}
     .hero h1 .underline{white-space:nowrap;position:relative;z-index:0;color:#df5194}
     .hero h1 .underline::after{content:"";position:absolute;z-index:-1;bottom:.045em;left:0;right:-4%;height:.19em;background:#ffe6f0;transform:rotate(-1deg)}
@@ -200,7 +198,7 @@
     }
     @media(max-width:600px){
       .shell{width:calc(100% - 34px)}.section{padding:75px 0}.announcement .shell{font-size:10px}.nav{height:74px}.brand-mark{width:40px;height:40px}.brand-name{font-size:21px}.brand-tag{font-size:7px}.nav-links{top:74px}
-      .hero-grid{padding:48px 0 55px;gap:0}.hero h1{font-size:clamp(46px,11.4vw,70px)}.hero h1 .underline{white-space:normal}.hero-eyebrow{font-size:10px;margin-bottom:18px}.hero-intro{font-size:15px;margin:22px 0 26px}
+      .hero-grid{padding:48px 0 55px;gap:0}.hero h1{font-size:clamp(46px,11.4vw,70px)}.hero h1 .underline{white-space:normal}.hero-intro{font-size:15px;margin:22px 0 26px}
       .hero-actions .btn{width:100%}.hero-under{font-size:11px;gap:10px}.hero-art{min-height:420px;margin-top:8px}.hero-art svg{min-width:106%;margin-left:-2%}.price-stamp{left:1%;bottom:-3px;padding:12px 14px}.price-stamp strong{font-size:23px}.price-stamp small{font-size:9px}.hero-caption{bottom:4px;right:0;font-size:9px}.hero-caption strong{font-size:11px}.tiny-stars{top:0;right:0}
       .services-mini a{padding:15px 7px;gap:9px;min-height:83px;font-size:11px}.mini-icon{width:36px;height:36px;font-size:17px}.title{font-size:clamp(38px,9.1vw,57px)}
       .why-feature{min-height:390px;padding:33px 28px}.why-feature h3{font-size:42px}.why-notes{grid-template-columns:1fr}.why-note{min-height:205px}.why-note strong{font-size:30px}
@@ -239,7 +237,6 @@
     <section class="hero" id="inicio">
       <div class="shell hero-grid">
         <div class="hero-copy reveal">
-          <div class="hero-eyebrow"><span></span>CONTABILIDAD · REMUNERACIONES · ASESORÍA</div>
           <h1>Tú haces crecer tu negocio. <span class="underline">Nosotros</span> ordenamos los números.</h1>
           <p class="hero-intro">Contabilidad clara, asesoría cercana y soluciones para emprendedores y empresas. Te ayudamos a entender tus obligaciones para que puedas enfocarte en lo que mejor haces.</p>
           <div class="hero-actions"><a class="btn btn-solid" href="#planes">Conoce nuestros planes <span class="arrow">↗</span></a><a class="btn btn-white" href="https://wa.me/56951827375?text=Hola%20SN%20Contable%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">Hablar por WhatsApp <span class="arrow">↗</span></a></div>
@@ -380,7 +377,7 @@
     <section class="section contact" id="contacto">
       <div class="shell contact-grid">
         <div class="contact-copy reveal"><div class="eyebrow">¿Conversemos?</div><h2 class="title">Tu próxima etapa empieza con una <span class="pink">buena conversación.</span></h2><p>Cuéntanos brevemente qué necesitas y prepara un mensaje con tus datos para enviarlo al WhatsApp de SN Contable. Sin compromisos automáticos ni reservas ficticias.</p>
-          <div class="contact-details"><a href="https://wa.me/56951827375" target="_blank" rel="noopener noreferrer"><span>◉</span>+56 9 5182 7375</a><a href="mailto:sncontable@gmail.com"><span>✉</span>sncontable@gmail.com</a><a href="https://www.instagram.com/sncontable/" target="_blank" rel="noopener noreferrer"><span>◎</span>@sncontable en Instagram</a></div>
+          <div class="contact-details"><a href="https://wa.me/56951827375" target="_blank" rel="noopener noreferrer"><span>◉</span>+56 9 5182 7375</a><a href="mailto:contacto@sncontable.cl"><span>✉</span>contacto@sncontable.cl</a><a href="https://www.instagram.com/sncontable/" target="_blank" rel="noopener noreferrer"><span>◎</span>@sncontable en Instagram</a></div>
         </div>
         <form class="contact-form reveal" id="contactForm"><h3>Cuéntanos sobre tu negocio</h3><p>Completas tus datos y te llevamos a WhatsApp con el mensaje listo.</p>
           <div class="fields"><div class="field"><label for="nombre">Tu nombre *</label><input id="nombre" name="nombre" type="text" placeholder="¿Cómo te llamas?" autocomplete="name" required maxlength="90"></div><div class="field"><label for="telefono">Tu WhatsApp *</label><input id="telefono" name="telefono" type="tel" placeholder="+56 9…" autocomplete="tel" required maxlength="25"></div>
