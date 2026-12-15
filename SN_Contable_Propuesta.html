@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fffafc">
+  <meta name="description" content="SN Contable: contabilidad, impuestos, remuneraciones y formalización de empresas. Asesoría cercana y planes a tu medida en Chile.">
+  <title>SN Contable — Tu contabilidad, a tu medida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#142755;--navy-2:#202d62;--pink:#ee78b5;--pink-soft:#ffe0ef;
+      --lavender:#a88ae9;--lilac:#eee7ff;--sky:#d9eeff;--aqua:#b8e6ef;
+      --paper:#fffdfc;--cream:#fff9f9;--muted:#60708b;--line:#e8e5f1;
+      --shadow:0 25px 75px rgba(38,38,93,.09);
+      --sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;color:var(--navy);background:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    svg,img{display:block;max-width:100%}::selection{background:var(--pink-soft);color:var(--navy)}
+    :focus-visible{outline:3px solid var(--lavender);outline-offset:4px}
+    .shell{width:min(1380px,calc(100% - 88px));margin-inline:auto}
+    .section{padding:112px 0}.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .eyebrow::before{content:"";width:28px;height:2px;background:var(--pink);border-radius:5px}
+    .title{margin:18px 0 0;font:800 clamp(42px,5.7vw,80px)/1.06 var(--display);letter-spacing:-.065em}
+    .pink{color:#e95f9f}.violet{color:#8d68cf}.muted{color:var(--muted)}
+    .body-text{color:var(--muted);font-size:16px;line-height:1.87}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:30px;min-height:58px;padding:0 24px;font-size:13px;font-weight:800;border-radius:14px;transition:background .2s,transform .2s,border-color .2s;border:1px solid transparent;white-space:nowrap}
+    .btn:hover{transform:translateY(-2px)}.btn-solid{background:var(--navy);color:white}.btn-solid:hover{background:#283e78}
+    .btn-white{background:white;color:var(--navy);border-color:#dcd9ec}.btn-white:hover{border-color:var(--lavender)}
+    .btn-pink{background:var(--pink);color:#321338}.btn-pink:hover{background:#ff9fcc}
+    .arrow{font-size:21px;font-weight:400;line-height:1}.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}
+    .reveal.on{opacity:1;transform:none}
+
+    /* Identity, inspired by the supplied pink/lavender/blue social graphics. */
+    .announcement{background:linear-gradient(105deg,#eedfff,#ffe2ed 54%,#dfedff);border-bottom:1px solid #e4dcfa}
+    .announcement .shell{min-height:35px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;letter-spacing:.045em;font-weight:700;text-align:center}
+    .announcement b{color:#a13c92}
+    .header{position:sticky;top:0;z-index:100;background:rgba(255,253,252,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{height:83px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+    .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.brand-mark{width:48px;height:45px;flex:none}
+    .brand-txt{display:grid;line-height:1}.brand-name{font:800 25px/1 var(--display);letter-spacing:-.07em}.brand-name em{font-style:normal;color:#a37ad5}
+    .brand-tag{font-size:8px;letter-spacing:.17em;text-transform:uppercase;margin-top:5px;color:#68738e;font-weight:800}
+    .nav-links{display:flex;gap:30px;align-items:center}.nav-links a{font-size:12px;font-weight:800;color:#465678;transition:color .2s}
+    .nav-links a:hover{color:#d75398}.nav-cta{background:var(--navy);color:#fff;border-radius:12px;padding:14px 19px;display:flex;align-items:center;gap:14px;font-size:12px;font-weight:800}
+    .nav-cta:hover{background:#334684}.menu{display:none;background:#fff;border:1px solid #ded9ee;border-radius:11px;padding:9px 13px;font-size:23px;color:var(--navy)}
+
+    /* Hero */
+    .hero{position:relative;background:linear-gradient(109deg,#fffafc 0%,#fffafd 53%,#f4f2ff 100%);overflow:hidden}
+    .hero::before{content:"";position:absolute;width:580px;height:580px;border-radius:50%;right:-255px;top:-320px;background:#e9e0ff;filter:blur(1px);opacity:.7}
+    .hero::after{content:"";position:absolute;left:-260px;bottom:-460px;width:650px;height:650px;border-radius:50%;background:#ffeaf4;pointer-events:none}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;gap:16px;min-height:720px;align-items:center;padding-block:76px 105px}
+    .hero-copy{position:relative;z-index:2;padding-right:18px}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#5f569f;margin-bottom:23px}
+    .hero-eyebrow span{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+    .hero h1{font:800 clamp(56px,5.95vw,91px)/1.05 var(--display);letter-spacing:-.075em;margin:0;max-width:760px}
+    .hero h1 .underline{white-space:nowrap;position:relative;z-index:0;color:#df5194}
+    .hero h1 .underline::after{content:"";position:absolute;z-index:-1;bottom:.045em;left:0;right:-4%;height:.19em;background:#ffe6f0;transform:rotate(-1deg)}
+    .hero-intro{max-width:555px;font-size:17px;line-height:1.85;color:#64728e;margin:26px 0 34px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-under{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:12px;color:#6f7891;font-weight:700;margin-top:33px}
+    .hero-under i{width:5px;height:5px;border-radius:100%;background:#dba0ca}
+    .hero-art{position:relative;min-height:610px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+    .hero-art::before{content:"";position:absolute;z-index:-1;width:min(95%,560px);aspect-ratio:1;border-radius:47% 53% 42% 58%;background:linear-gradient(135deg,#f6cde8 0%,#e9dff9 53%,#d4eaff 100%);transform:rotate(-14deg)}
+    .hero-art svg{width:min(100%,690px);height:auto;filter:drop-shadow(0 28px 24px rgba(46,31,89,.08))}
+    .hero-caption{position:absolute;right:0;bottom:22px;display:grid;gap:2px;font-size:11px;line-height:1.5;color:#767492;text-align:right}
+    .hero-caption strong{color:#674aa3;font-size:13px}
+    .tiny-stars{color:#b390e9;font-size:22px;letter-spacing:12px;position:absolute;top:15px;right:20px}
+    .price-stamp{position:absolute;left:2%;bottom:18px;background:#fff;border:1px solid #f4d3e7;border-radius:20px;box-shadow:0 20px 45px #5b4d8d15;padding:18px 22px;transform:rotate(-4deg)}
+    .price-stamp small{font-size:10px;color:#757a98;font-weight:800;letter-spacing:.08em;text-transform:uppercase;display:block}
+    .price-stamp strong{font:800 30px var(--display);letter-spacing:-.07em;display:block}
+    .price-stamp span{font-size:11px;color:#a16baf}
+    .hero-bottom{position:relative;z-index:2;border-top:1px solid #e8e3f1;background:#ffffff8a}
+    .services-mini{display:grid;grid-template-columns:repeat(4,1fr)}
+    .services-mini a{min-height:94px;display:flex;align-items:center;gap:16px;padding:22px 18px;border-right:1px solid #e8e3f1;font-size:13px;font-weight:800;transition:background .2s}
+    .services-mini a:first-child{padding-left:0}.services-mini a:last-child{border-right:0}.services-mini a:hover{background:#f9f1ff}
+    .mini-icon{width:43px;height:43px;display:grid;place-items:center;background:#f0e5ff;border-radius:12px;color:#775ac0;font-size:21px;flex:none}
+    .services-mini a:nth-child(2) .mini-icon{background:#ffe4ef;color:#cd5c9d}
+    .services-mini a:nth-child(3) .mini-icon{background:#e2f1ff;color:#4f88bc}
+    .services-mini a:nth-child(4) .mini-icon{background:#e9e4ff;color:#8670d2}
+
+    /* Why it matters */
+    .why{background:#fff}.section-top{display:grid;grid-template-columns:1fr .69fr;align-items:end;gap:80px;margin-bottom:64px}
+    .why-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:stretch}
+    .why-feature{position:relative;background:#182f65;color:#fff;border-radius:30px;min-height:480px;padding:clamp(35px,5vw,65px);overflow:hidden;isolation:isolate}
+    .why-feature::before{content:"";position:absolute;z-index:-1;right:-140px;top:-60px;width:450px;height:450px;background:linear-gradient(140deg,#a484ed,#e78fbf);border-radius:50%;opacity:.72}
+    .why-feature::after{content:"";position:absolute;right:65px;bottom:-260px;border:1px solid #ffffff45;border-radius:50%;width:500px;height:500px;pointer-events:none}
+    .why-feature .eyebrow{color:#e5d3ff}.why-feature h3{font:800 clamp(38px,4.5vw,63px)/1.13 var(--display);letter-spacing:-.065em;max-width:510px;margin:32px 0}
+    .why-feature p{font-size:15px;line-height:1.8;max-width:410px;color:#e4e8f7}
+    .why-feature .signature{position:absolute;right:55px;bottom:40px;font-size:79px;opacity:.3;font-weight:800;letter-spacing:-.08em}
+    .why-notes{display:grid;grid-template-rows:1fr 1fr;gap:20px}
+    .why-note{padding:30px 34px;border-radius:27px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+    .why-note:first-child{background:#ffedf5}.why-note:last-child{background:#e6eeff}
+    .why-note em{font-style:normal;font-size:13px;letter-spacing:.12em;color:#9c72b6;font-weight:800}
+    .why-note strong{font:800 clamp(24px,2.5vw,35px)/1.25 var(--display);letter-spacing:-.055em;max-width:380px}
+    .why-note span{font-size:13px;color:#6c738f}
+
+    /* Interactive journey - genuinely useful */
+    .finder{background:#f5f1ff;position:relative;overflow:hidden}
+    .finder::before{content:"";position:absolute;right:-210px;bottom:-380px;width:650px;height:650px;background:#f8dff2;border-radius:50%;pointer-events:none}
+    .finder-shell{position:relative;z-index:1;display:grid;grid-template-columns:.79fr 1.21fr;gap:80px;align-items:center}
+    .finder-text h2{font:800 clamp(39px,4.9vw,67px)/1.1 var(--display);letter-spacing:-.06em;margin:20px 0 25px}
+    .finder-text p{max-width:370px;color:#68738e;line-height:1.85;font-size:15px}
+    .finder-steps{display:grid;gap:11px;margin-top:33px}.finder-step{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:700;color:#677194}
+    .finder-step b{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#e5daff;color:#8459d3}
+    .finder-box{background:#fff;border:1px solid #ece3fa;border-radius:28px;padding:40px;box-shadow:0 26px 68px #53478915}
+    .finder-box h3{font:800 23px var(--display);letter-spacing:-.045em;margin:0 0 21px}
+    .finder-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .finder-option{text-align:left;min-height:79px;display:flex;align-items:center;gap:12px;padding:15px;border-radius:15px;border:1px solid #e8e2f2;background:#fff;color:#48577e;font-size:13px;font-weight:800;transition:background .2s,border .2s}
+    .finder-option .dot{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#f3eaff;color:#a277d0}
+    .finder-option[aria-pressed=true]{background:#f5ecff;border-color:#9b7ddd;color:#172c5b}.finder-option[aria-pressed=true] .dot{background:#9368d5;color:white}
+    .finder-answer{margin-top:24px;border-radius:20px;background:linear-gradient(112deg,#f7f6ff,#fff5f9);padding:25px 26px;border:1px solid #eae3fa;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+    .finder-label{font-size:10px;color:#9767ab;font-weight:800;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:7px}
+    .finder-plan{font:800 27px var(--display);letter-spacing:-.06em;line-height:1.2;margin:0}.finder-copy{font-size:13px;color:#66748e;line-height:1.7;margin:8px 0 0}
+    .finder-price{font:800 25px var(--display);letter-spacing:-.065em;color:#8658bf;white-space:nowrap}.finder-price small{display:block;font-size:11px;font-weight:600;letter-spacing:0;color:#68738f;text-align:right}
+    .finder-footer{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+    .finder-footer p{font-size:11px;color:#7a8399;max-width:280px;line-height:1.55;margin:0}
+
+    /* Services overview */
+    .expertise{background:#fff}.expertise-head{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:80px;margin-bottom:55px}
+    .service-rows{border-top:1px solid var(--line)}
+    .service-row{display:grid;grid-template-columns:54px 1fr .85fr 55px;align-items:center;gap:28px;padding:30px 10px;border-bottom:1px solid var(--line);transition:background .2s}
+    .service-row:hover{background:#fdf8ff}.service-row .num{font-size:11px;font-weight:800;color:#b777c8;letter-spacing:.1em}
+    .service-row h3{margin:0;font:800 clamp(26px,3vw,41px)/1.15 var(--display);letter-spacing:-.06em}
+    .service-row p{margin:0;font-size:14px;color:var(--muted);line-height:1.8}.service-row a{width:45px;height:45px;border:1px solid #e3dced;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#966dcc;transition:.2s}
+    .service-row a:hover{background:#966dcc;color:white}
+
+    /* Prices */
+    .plans{background:#fffafa}.plans-head{display:flex;justify-content:space-between;gap:45px;align-items:end;margin-bottom:46px}
+    .plans-head p{max-width:410px;color:var(--muted);line-height:1.85;margin:0;font-size:14px}
+    .plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .plan{position:relative;min-height:345px;padding:34px 36px;background:white;border:1px solid #eadfed;border-radius:27px;display:flex;flex-direction:column;overflow:hidden}
+    .plan:nth-child(1){background:#f4ecff}.plan:nth-child(2){background:#fdebf4}.plan:nth-child(3){background:#e8f3ff}.plan:nth-child(4){background:#f4f0ff}
+    .plan-top{display:flex;justify-content:space-between;align-items:start;gap:20px}.plan-index{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8d70b9}
+    .plan-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#ffffffc9;color:#9a76c5;font-size:22px}
+    .plan h3{font:800 27px var(--display);letter-spacing:-.06em;margin:18px 0 4px}.plan .plan-intro{font-size:13px;color:#707d98;line-height:1.6;margin:0 0 17px}
+    .plan-price{font:800 clamp(35px,3.2vw,47px)/1 var(--display);letter-spacing:-.065em;color:var(--navy)}.plan-price span{font-size:13px;letter-spacing:0;font-weight:600;color:#73819a}
+    .plan-features{display:flex;gap:7px 15px;flex-wrap:wrap;margin:21px 0 26px;font-size:12px;color:#536684;font-weight:700}
+    .plan-features span::before{content:'✓';color:#9c5fc0;font-weight:900;margin-right:6px}
+    .plan-action{margin-top:auto;border-top:1px solid #b7a4c82d;padding-top:17px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800}
+    .plan-action:hover{color:#ae4d9b}.price-foot{color:#848598;font-size:11px;line-height:1.7;margin-top:23px}
+
+    /* Team style — names not fake portraits */
+    .people{background:#202d62;color:#fff;overflow:hidden}.people-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:95px;align-items:center}
+    .people .eyebrow{color:#f3b8d6}.people .title{color:#fff}.people .title .pink{color:#ffc1e0}
+    .people-intro{font-size:15px;line-height:1.8;color:#d4d6ee;max-width:440px;margin:25px 0 0}
+    .people-list{border-top:1px solid #ffffff55}.person{border-bottom:1px solid #ffffff55;display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;padding:26px 0}
+    .person-initials{width:60px;height:60px;display:grid;place-items:center;border-radius:17px;background:#f5d7ef;color:#734c9d;font:800 19px var(--display)}
+    .person:nth-child(2) .person-initials{background:#d7eaff;color:#3c79a6}
+    .person h3{font:800 23px var(--display);letter-spacing:-.045em;margin:2px 0 8px}.person p{font-size:13px;line-height:1.8;color:#cfd4ee;margin:0}
+    .people-scribble{margin-top:32px;font-size:33px;color:#f1a8d5;letter-spacing:.1em;font-family:cursive;font-style:italic}
+
+    /* How it works */
+    .steps{background:#fff}.steps-top{display:grid;grid-template-columns:1fr .68fr;align-items:end;gap:65px;margin-bottom:54px}
+    .step-line{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid #dddbe9;padding-top:30px}
+    .step{position:relative;padding:10px 24px 15px 0}.step::after{content:'→';position:absolute;top:11px;right:0;color:#c8b6e4;font-size:30px}.step:last-child::after{display:none}
+    .step-count{display:grid;place-items:center;background:#f0e6fb;color:#9869cf;width:50px;height:50px;border-radius:16px;font:800 19px var(--display)}
+    .step:nth-child(2) .step-count{background:#ffe3f0;color:#d46ba2}.step:nth-child(3) .step-count{background:#e2efff;color:#668fc7}
+    .step h3{font:800 22px var(--display);letter-spacing:-.045em;margin:21px 0 10px}.step p{font-size:14px;line-height:1.8;color:var(--muted);margin:0;max-width:330px}
+
+    /* Contact */
+    .contact{background:linear-gradient(110deg,#fce6f1 0%,#f1e9ff 49%,#dff1ff 100%);position:relative;overflow:hidden}
+    .contact::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#ffffff5a;left:-240px;bottom:-240px}
+    .contact-grid{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:85px;align-items:center}
+    .contact-copy .title{font-size:clamp(44px,5.6vw,79px)}.contact-copy p{font-size:15px;color:#61728a;line-height:1.9;max-width:450px;margin:26px 0 0}
+    .contact-details{display:grid;gap:15px;margin-top:32px;font-size:13px;font-weight:700}
+    .contact-details a{display:flex;align-items:center;gap:13px}.contact-details a:hover{color:#c94e94}.contact-details span{width:33px;height:33px;border-radius:10px;background:#ffffffa3;display:grid;place-items:center;font-size:15px}
+    .contact-form{padding:clamp(25px,4vw,47px);border:1px solid #f0e4f5;background:#fff;border-radius:28px;box-shadow:var(--shadow)}
+    .contact-form h3{font:800 28px var(--display);letter-spacing:-.045em;margin:0 0 9px}
+    .contact-form>p{font-size:13px;color:#788098;margin:0 0 25px;line-height:1.65}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{margin-bottom:15px}.field.full{grid-column:1/-1}
+    .field label{display:block;font-size:11px;font-weight:800;color:#4e5c7a;margin-bottom:9px}
+    .field input,.field select,.field textarea{width:100%;min-height:48px;padding:13px 14px;background:#fffefe;color:var(--navy);border:1px solid #dedfeb;border-radius:10px;outline:none;font-size:13px}
+    .field textarea{resize:vertical;min-height:87px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#9f7de0;box-shadow:0 0 0 3px #f1e7ff}
+    .send-btn{border:0;width:100%;margin-top:8px;background:var(--navy);color:white;border-radius:12px;min-height:55px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:18px}
+    .send-btn:hover{background:#2a3e7c}.fine-print{font-size:11px!important;line-height:1.65!important;color:#8b8ba5!important;margin:14px 0 0!important}
+    .footer{background:#162653;color:#fff;padding:52px 0 24px}.footer-top{display:flex;justify-content:space-between;gap:45px;align-items:start;padding-bottom:53px}
+    .footer .brand-name{color:white}.footer .brand-tag{color:#cfd7fb}.footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;color:#dce3fa;font-weight:700}
+    .footer-links a:hover{color:#f9abde}.footer-note{font-size:12px;color:#adb8d9;max-width:330px;line-height:1.8;margin:19px 0 0}
+    .footer-bottom{display:flex;gap:24px;justify-content:space-between;border-top:1px solid #ffffff2a;padding-top:20px;color:#b9c3de;font-size:11px;line-height:1.6}
+    .footer-bottom strong{font-weight:500}
+
+    @media(max-width:1130px){
+      .nav-links{gap:17px}.shell{width:min(1380px,calc(100% - 54px))}
+      .hero h1{font-size:clamp(52px,5.85vw,78px)}.hero-art{min-height:510px}.hero-grid{min-height:620px}
+      .finder-shell,.people-grid,.contact-grid{gap:48px}.service-row{grid-template-columns:43px 1fr .85fr 45px;gap:18px}
+    }
+    @media(max-width:880px){
+      .menu{display:block}.nav-cta{display:none}
+      .nav-links{display:none;position:absolute;top:83px;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 25px 25px;box-shadow:0 20px 30px #1b236013;flex-direction:column;align-items:stretch}
+      .header.open .nav-links{display:flex}.nav-links a{padding:9px 0}
+      .hero-grid{grid-template-columns:1fr;padding-top:60px;gap:30px}.hero-copy{padding:0}.hero h1{font-size:clamp(62px,9vw,94px)}.hero-art{min-height:540px;max-width:640px;width:100%;margin:auto}.hero-caption{right:0}
+      .section-top,.expertise-head,.steps-top{grid-template-columns:1fr;gap:15px}.why-grid{grid-template-columns:1fr}.why-notes{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+      .finder-shell,.people-grid,.contact-grid{grid-template-columns:1fr}.finder-text p{max-width:620px}.finder-steps{display:none}
+      .services-mini{grid-template-columns:1fr 1fr}.services-mini a:nth-child(2){border-right:0}.services-mini a:nth-child(-n+2){border-bottom:1px solid var(--line)}.services-mini a:nth-child(3){padding-left:0}
+    }
+    @media(max-width:600px){
+      .shell{width:calc(100% - 34px)}.section{padding:75px 0}.announcement .shell{font-size:10px}.nav{height:74px}.brand-mark{width:40px;height:40px}.brand-name{font-size:21px}.brand-tag{font-size:7px}.nav-links{top:74px}
+      .hero-grid{padding:48px 0 55px;gap:0}.hero h1{font-size:clamp(46px,11.4vw,70px)}.hero h1 .underline{white-space:normal}.hero-eyebrow{font-size:10px;margin-bottom:18px}.hero-intro{font-size:15px;margin:22px 0 26px}
+      .hero-actions .btn{width:100%}.hero-under{font-size:11px;gap:10px}.hero-art{min-height:420px;margin-top:8px}.hero-art svg{min-width:106%;margin-left:-2%}.price-stamp{left:1%;bottom:-3px;padding:12px 14px}.price-stamp strong{font-size:23px}.price-stamp small{font-size:9px}.hero-caption{bottom:4px;right:0;font-size:9px}.hero-caption strong{font-size:11px}.tiny-stars{top:0;right:0}
+      .services-mini a{padding:15px 7px;gap:9px;min-height:83px;font-size:11px}.mini-icon{width:36px;height:36px;font-size:17px}.title{font-size:clamp(38px,9.1vw,57px)}
+      .why-feature{min-height:390px;padding:33px 28px}.why-feature h3{font-size:42px}.why-notes{grid-template-columns:1fr}.why-note{min-height:205px}.why-note strong{font-size:30px}
+      .finder-box{padding:23px 17px}.finder-options{grid-template-columns:1fr}.finder-option{min-height:57px}.finder-answer{grid-template-columns:1fr;gap:9px;padding:20px}.finder-price small{text-align:left}.finder-footer .btn{width:100%}
+      .service-row{grid-template-columns:28px 1fr 40px;gap:11px;padding:23px 4px}.service-row h3{font-size:27px}.service-row p{grid-column:2/4}.service-row a{grid-column:3;grid-row:1;width:40px;height:40px}
+      .plans-head{display:block}.plans-head p{margin-top:20px}.plans-grid{grid-template-columns:1fr}.plan{min-height:330px;padding:27px}.plan-price{font-size:40px}
+      .people-grid{gap:30px}.person{grid-template-columns:51px 1fr}.person-initials{width:50px;height:50px;font-size:17px}.person h3{font-size:21px}
+      .step-line{grid-template-columns:1fr;border-top:0;gap:16px;padding-top:0}.step{padding:20px 0;border-top:1px solid var(--line)}.step::after{display:none}
+      .contact-grid{gap:34px}.contact-form{padding:24px 18px}.fields{grid-template-columns:1fr;gap:0}.footer-top{display:block}.footer-links{margin-top:34px}.footer-bottom{flex-direction:column;gap:10px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="announcement"><div class="shell">✦ <b>Contabilidad a tu medida</b> <span>·</span> Estamos para ayudarte a crecer con mayor claridad.</div></div>
+  <header class="header" id="header">
+    <div class="shell nav">
+      <a class="brand" href="#inicio" aria-label="SN Contable, inicio">
+        <svg class="brand-mark" viewBox="0 0 48 45" aria-hidden="true">
+          <rect x="3" y="29" width="7" height="12" rx="1.3" fill="#a9dcf4"/>
+          <rect x="13" y="22" width="7" height="19" rx="1.3" fill="#ef88c3"/>
+          <rect x="23" y="15" width="7" height="26" rx="1.3" fill="#b79aec"/>
+          <rect x="33" y="6" width="7" height="35" rx="1.3" fill="#83afe6"/>
+          <path d="m4 20 11-5 9 4L41 2" stroke="#8c74d9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="brand-txt"><strong class="brand-name">SN <em>CONTABLE</em></strong><span class="brand-tag">Contabilidad a tu medida</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a><a href="#orientacion">¿Qué necesitas?</a><a href="#planes">Planes y valores</a><a href="#equipo">Nuestro equipo</a><a href="#contacto">Contacto</a>
+      </nav>
+      <a class="nav-cta" href="#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-label="Abrir menú" aria-controls="navLinks" type="button">☰</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="shell hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-eyebrow"><span></span>CONTABILIDAD · REMUNERACIONES · ASESORÍA</div>
+          <h1>Tú haces crecer tu negocio. <span class="underline">Nosotros</span> ordenamos los números.</h1>
+          <p class="hero-intro">Contabilidad clara, asesoría cercana y soluciones para emprendedores y empresas. Te ayudamos a entender tus obligaciones para que puedas enfocarte en lo que mejor haces.</p>
+          <div class="hero-actions"><a class="btn btn-solid" href="#planes">Conoce nuestros planes <span class="arrow">↗</span></a><a class="btn btn-white" href="https://wa.me/56951827375?text=Hola%20SN%20Contable%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer">Hablar por WhatsApp <span class="arrow">↗</span></a></div>
+          <div class="hero-under"><span>Atención cercana</span><i></i><span>Planes flexibles</span><i></i><span>Información clara</span></div>
+        </div>
+        <div class="hero-art reveal">
+          <span class="tiny-stars" aria-hidden="true">✦ ✳</span>
+          <!-- Original vector illustration, not a photo of a real employee or fabricated analytics. -->
+          <svg viewBox="0 0 650 635" role="img" aria-labelledby="art-title">
+            <title id="art-title">Ilustración editorial de documentos contables, calendario, calculadora y gráficos en colores pastel</title>
+            <defs>
+              <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f4f2ff"/></linearGradient>
+              <linearGradient id="calc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fcc6df"/><stop offset="1" stop-color="#ee91c7"/></linearGradient>
+              <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eeedff"/></linearGradient>
+              <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="17" stdDeviation="18" flood-color="#57428b" flood-opacity=".2"/></filter>
+            </defs>
+            <circle cx="321" cy="305" r="270" fill="#e9e0ff"/>
+            <circle cx="550" cy="146" r="53" fill="#c4dff8" opacity=".85"/>
+            <circle cx="89" cy="424" r="56" fill="#ffd8ea"/>
+            <!-- back papers -->
+            <g transform="rotate(9 418 291)" filter="url(#shadow)"><rect x="342" y="141" width="205" height="312" rx="22" fill="#b7a3ed"/><rect x="359" y="158" width="171" height="273" rx="13" fill="#fefbff"/><path d="M381 197h128M381 215h90" stroke="#d2c9ed" stroke-width="7" stroke-linecap="round"/><rect x="382" y="248" width="28" height="28" rx="6" fill="#f6c4df"/><path d="m387 263 8 7 13-17" fill="none" stroke="#ad70c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="382" y="294" width="28" height="28" rx="6" fill="#d7eaff"/><path d="m387 308 8 7 13-17" fill="none" stroke="#6597da" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M422 263h77M422 307h77" stroke="#c9c2e3" stroke-width="8" stroke-linecap="round"/></g>
+            <!-- laptop -->
+            <g filter="url(#shadow)">
+              <rect x="131" y="132" width="362" height="295" rx="23" fill="#7c70ba"/>
+              <rect x="141" y="143" width="342" height="273" rx="15" fill="url(#screen)"/>
+              <path d="M114 427h396l33 33q3 7-13 9H101q-17-2-12-9z" fill="#b3abdf"/>
+              <path d="M272 427h89l10 12h-109z" fill="#e4dcfc"/>
+              <circle cx="311" cy="421" r="2.5" fill="#fff"/>
+              <text x="170" y="190" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#26386c">TU NEGOCIO, EN ORDEN</text>
+              <text x="170" y="210" font-family="Arial,sans-serif" font-size="10" fill="#8f92b1">Organización y claridad para avanzar</text>
+              <rect x="171" y="239" width="135" height="124" rx="11" fill="#f3e8fe"/>
+              <text x="190" y="261" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#7777ac">CONTROL</text>
+              <rect x="190" y="322" width="19" height="26" rx="5" fill="#b5daf4"/><rect x="217" y="294" width="19" height="54" rx="5" fill="#f0a7cd"/><rect x="244" y="274" width="19" height="74" rx="5" fill="#c2a5f0"/><rect x="271" y="306" width="19" height="42" rx="5" fill="#b6dcea"/>
+              <rect x="321" y="239" width="138" height="43" rx="11" fill="#e0f2ff"/><circle cx="343" cy="261" r="10" fill="#88bdf0"/><path d="m338 261 4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="360" y="265" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#3a6b9c">F29</text>
+              <rect x="321" y="292" width="138" height="42" rx="11" fill="#ffe7f1"/><circle cx="343" cy="313" r="10" fill="#f5a0c8"/><path d="m338 313 4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="360" y="317" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#a9588a">RENTA</text>
+              <rect x="321" y="346" width="138" height="42" rx="11" fill="#e7e0fa"/><circle cx="343" cy="366" r="10" fill="#ab90db"/><path d="m338 367 4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="360" y="370" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#7a64b4">EQUIPO</text>
+            </g>
+            <!-- calculator, foreground -->
+            <g transform="rotate(-11 154 462)" filter="url(#shadow)">
+              <rect x="71" y="349" width="161" height="214" rx="26" fill="url(#calc)" stroke="#ee90c0" stroke-width="3"/>
+              <rect x="86" y="368" width="129" height="54" rx="12" fill="#fff7fb"/>
+              <text x="198" y="404" text-anchor="end" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#3b4178">12.450</text>
+              <g fill="#fff5fd">
+                <rect x="87" y="437" width="34" height="28" rx="8"/><rect x="129" y="437" width="34" height="28" rx="8"/><rect x="171" y="437" width="40" height="28" rx="8"/>
+                <rect x="87" y="473" width="34" height="28" rx="8"/><rect x="129" y="473" width="34" height="28" rx="8"/><rect x="171" y="473" width="40" height="28" rx="8"/>
+                <rect x="87" y="509" width="34" height="35" rx="8"/><rect x="129" y="509" width="34" height="35" rx="8"/>
+              </g><rect x="171" y="509" width="40" height="35" rx="8" fill="#8070c8"/>
+            </g>
+            <!-- cheerful business stationery -->
+            <g transform="rotate(11 495 478)" filter="url(#shadow)"><rect x="435" y="427" width="139" height="114" rx="15" fill="#b3dff6"/><rect x="447" y="444" width="114" height="81" rx="8" fill="#fff"/><text x="461" y="467" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#6c90c8">NEGOCIO</text><rect x="463" y="481" width="20" height="31" rx="3" fill="#eda4d3"/><rect x="489" y="489" width="20" height="23" rx="3" fill="#c6b2ed"/><rect x="515" y="475" width="20" height="37" rx="3" fill="#80bced"/></g>
+            <circle cx="543" cy="340" r="34" fill="#f5aecf" filter="url(#shadow)"/><text x="543" y="351" font-family="Arial,sans-serif" text-anchor="middle" font-size="31" font-weight="800" fill="#fff">✓</text>
+            <path d="m59 157 7 21 22 7-22 7-7 21-7-21-22-7 22-7z" fill="#eda1d2"/>
+            <path d="m548 94 6 17 18 6-18 6-6 17-6-17-18-6 18-6z" fill="#b58bdf"/>
+            <path d="M545 566q38-44 65 0" fill="none" stroke="#f2a5d8" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+          <div class="price-stamp"><small>Plan básico mensual</small><strong>$19.990</strong><span>Valor publicado por SN Contable</span></div>
+          <div class="hero-caption"><strong>Crece con tranquilidad ✧</strong>Contabilidad cercana, simple y confiable.</div>
+        </div>
+      </div>
+      <div class="hero-bottom"><div class="shell services-mini" aria-label="Accesos rápidos a servicios">
+        <a href="#servicios"><span class="mini-icon">▤</span>Contabilidad mensual</a>
+        <a href="#servicios"><span class="mini-icon">✿</span>Declaración de renta</a>
+        <a href="#servicios"><span class="mini-icon">▥</span>Remuneraciones</a>
+        <a href="#servicios"><span class="mini-icon">↗</span>Formalización</a>
+      </div></div>
+    </section>
+
+    <section class="section why" id="nosotros">
+      <div class="shell">
+        <div class="section-top reveal"><div><div class="eyebrow">Tu tranquilidad también cuenta</div><h2 class="title">Contabilidad que se entiende.<br><span class="pink">Acompañamiento que se siente.</span></h2></div><p class="body-text">En SN Contable, la información financiera no debería ser un dolor de cabeza. La idea es que sepas qué pasa con tu negocio y cuentes con orientación cuando la necesites.</p></div>
+        <div class="why-grid">
+          <article class="why-feature reveal"><div class="eyebrow">Un servicio a tu medida</div><h3>Los números cuentan una historia.<br>Que sea una <span style="color:#f9bad9">buena historia.</span></h3><p>Te acompañamos con orientación contable, tributaria y laboral para que tomes decisiones más informadas.</p><span class="signature" aria-hidden="true">SN.</span></article>
+          <div class="why-notes"><article class="why-note reveal"><em>01 — CERCANÍA</em><strong>Una persona que te explique, no solo que te envíe formularios.</strong><span>Asesoría personalizada por WhatsApp según tu plan.</span></article><article class="why-note reveal"><em>02 — CLARIDAD</em><strong>Obligaciones más ordenadas. Menos dudas en el camino.</strong><span>Información útil para tu día a día como emprendedor.</span></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section finder" id="orientacion">
+      <div class="shell finder-shell">
+        <div class="finder-text reveal"><div class="eyebrow">Te ayudamos a comenzar</div><h2>¿En qué etapa está <span class="violet">tu negocio?</span></h2><p>Cuéntanos qué necesitas y descubre cuál de los servicios publicados por SN Contable podría ser un buen punto de partida.</p><div class="finder-steps"><div class="finder-step"><b>1</b> Elige tu situación</div><div class="finder-step"><b>2</b> Revisa la opción sugerida</div><div class="finder-step"><b>3</b> Conversemos y confirmamos el alcance</div></div></div>
+        <div class="finder-box reveal"><h3>Hoy necesito ayuda con…</h3>
+          <div class="finder-options" role="group" aria-label="Etapa de tu negocio">
+            <button class="finder-option" data-match="start" aria-pressed="true" type="button"><span class="dot">✦</span>Formalizar mi emprendimiento</button>
+            <button class="finder-option" data-match="basic" aria-pressed="false" type="button"><span class="dot">▤</span>Mi contabilidad mensual</button>
+            <button class="finder-option" data-match="grow" aria-pressed="false" type="button"><span class="dot">↗</span>Un negocio en crecimiento</button>
+            <button class="finder-option" data-match="team" aria-pressed="false" type="button"><span class="dot">✧</span>Remuneraciones de mi equipo</button>
+          </div>
+          <div class="finder-answer" aria-live="polite"><div><span class="finder-label">Podría interesarte</span><h4 class="finder-plan" id="matchPlan">Plan Formalízate</h4><p class="finder-copy" id="matchText">Creación de empresa, inicio de actividades y orientación para dar tus primeros pasos.</p></div><div class="finder-price" id="matchPrice">$49.990<small id="matchUnit">pago único</small></div></div>
+          <div class="finder-footer"><p>Orientación ilustrativa: el plan adecuado se confirma según tu caso y los servicios vigentes.</p><a id="matchLink" class="btn btn-solid" href="https://wa.me/56951827375" target="_blank" rel="noopener noreferrer">Preguntar por este plan <span class="arrow">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section expertise" id="servicios">
+      <div class="shell">
+        <div class="expertise-head reveal"><div><div class="eyebrow">Lo que podemos hacer por ti</div><h2 class="title">Tus obligaciones,<br><span class="pink">más claras.</span></h2></div><p class="body-text">Desde los impuestos de cada mes hasta la administración de remuneraciones, encuentras apoyo para las distintas etapas de tu empresa.</p></div>
+        <div class="service-rows">
+          <article class="service-row reveal"><span class="num">01</span><h3>Contabilidad mensual</h3><p>Declaración F29, revisión de compras y ventas, recordatorios y asesoría según el plan.</p><a href="#planes" aria-label="Ver planes de contabilidad mensual">↗</a></article>
+          <article class="service-row reveal"><span class="num">02</span><h3>Operación renta</h3><p>Orientación para ordenar la información y gestionar las obligaciones anuales que correspondan.</p><a href="#contacto" aria-label="Consultar por operación renta">↗</a></article>
+          <article class="service-row reveal"><span class="num">03</span><h3>Remuneraciones</h3><p>Liquidaciones, Previred, licencias y documentos laborales incluidos en su plan publicado.</p><a href="#planes" aria-label="Ver plan de remuneraciones">↗</a></article>
+          <article class="service-row reveal"><span class="num">04</span><h3>Formalización de empresas</h3><p>Creación de empresa, inicio de actividades, e-RUT y orientación para comenzar formalmente.</p><a href="#planes" aria-label="Ver plan de formalización">↗</a></article>
+          <article class="service-row reveal"><span class="num">05</span><h3>Asesoría personalizada</h3><p>Resuelve consultas contables y tributarias con información aterrizada al contexto de tu negocio.</p><a href="#contacto" aria-label="Consultar por asesoría personalizada">↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section plans" id="planes">
+      <div class="shell">
+        <div class="plans-head reveal"><div><div class="eyebrow">Planes publicados por SN Contable</div><h2 class="title">Elige lo que tu negocio<br><span class="violet">necesita hoy.</span></h2></div><p>Valores informados en el sitio oficial de SN Contable. Antes de contratar, confirma precio, condiciones y alcance directamente con su equipo.</p></div>
+        <div class="plans-grid">
+          <article class="plan reveal"><div class="plan-top"><span class="plan-index">01 · Para comenzar</span><span class="plan-icon">▤</span></div><h3>Plan Básico</h3><p class="plan-intro">Para emprendedores que necesitan llevar sus obligaciones del mes.</p><div class="plan-price">$19.990 <span>/mes</span></div><div class="plan-features"><span>F29 mensual</span><span>Recordatorios</span><span>Compras y ventas</span><span>Asesoría por WhatsApp</span></div><a class="plan-action" href="https://wa.me/56951827375?text=Hola%20SN%20Contable%2C%20quiero%20informaci%C3%B3n%20del%20Plan%20B%C3%A1sico." target="_blank" rel="noopener noreferrer">Cotizar este plan <span class="arrow">↗</span></a></article>
+          <article class="plan reveal"><div class="plan-top"><span class="plan-index">02 · Para crecer</span><span class="plan-icon">↗</span></div><h3>Plan Intermedio</h3><p class="plan-intro">Para negocios que requieren más acompañamiento contable.</p><div class="plan-price">$34.990 <span>/mes</span></div><div class="plan-features"><span>F29 mensual</span><span>Balance anual</span><span>Revisión de movimientos</span><span>Asesoría por WhatsApp</span></div><a class="plan-action" href="https://wa.me/56951827375?text=Hola%20SN%20Contable%2C%20quiero%20informaci%C3%B3n%20del%20Plan%20Intermedio." target="_blank" rel="noopener noreferrer">Cotizar este plan <span class="arrow">↗</span></a></article>
+          <article class="plan reveal"><div class="plan-top"><span class="plan-index">03 · Para tu equipo</span><span class="plan-icon">♧</span></div><h3>Plan Remuneraciones</h3><p class="plan-intro">Gestión de documentos y obligaciones relacionadas con trabajadores.</p><div class="plan-price">$9.990 <span>/mes por trabajador</span></div><div class="plan-features"><span>Liquidaciones</span><span>Previred</span><span>Licencias médicas</span><span>Anexos y vacaciones</span></div><a class="plan-action" href="https://wa.me/56951827375?text=Hola%20SN%20Contable%2C%20quiero%20informaci%C3%B3n%20del%20Plan%20Remuneraciones." target="_blank" rel="noopener noreferrer">Cotizar este plan <span class="arrow">↗</span></a></article>
+          <article class="plan reveal"><div class="plan-top"><span class="plan-index">04 · Para iniciar</span><span class="plan-icon">✦</span></div><h3>Plan Formalízate</h3><p class="plan-intro">Acompañamiento para la creación y puesta en marcha de tu empresa.</p><div class="plan-price">$49.990 <span>pago único</span></div><div class="plan-features"><span>Creación de empresa</span><span>Inicio de actividades</span><span>e-RUT</span><span>1 mes gratis de Plan Básico</span></div><a class="plan-action" href="https://wa.me/56951827375?text=Hola%20SN%20Contable%2C%20quiero%20informaci%C3%B3n%20del%20Plan%20Formal%C3%ADzate." target="_blank" rel="noopener noreferrer">Cotizar este plan <span class="arrow">↗</span></a></article>
+        </div>
+        <p class="price-foot">Según el sitio oficial, los planes están exentos de IVA. Los valores y prestaciones pueden variar; esta página es una propuesta visual y no sustituye la cotización de SN Contable.</p>
+      </div>
+    </section>
+
+    <section class="section people" id="equipo">
+      <div class="shell people-grid">
+        <div class="reveal"><div class="eyebrow">Personas detrás de los números</div><h2 class="title">Un equipo real.<br><span class="pink">Un trato cercano.</span></h2><p class="people-intro">Detrás de cada consulta hay profesionales que ayudan a traducir los temas contables y laborales a un lenguaje más claro.</p><div class="people-scribble" aria-hidden="true">contigo en cada etapa ♡</div></div>
+        <div class="people-list reveal">
+          <article class="person"><span class="person-initials" aria-hidden="true">CA</span><div><h3>Camila Altamirano Araya</h3><p>Contadora Pública y Auditora<br>Técnico en Administración de Recursos Humanos</p></div></article>
+          <article class="person"><span class="person-initials" aria-hidden="true">MF</span><div><h3>Matías Fernández Orellana</h3><p>Ingeniero en Recursos Humanos<br>Técnico en Administración de Recursos Humanos</p></div></article>
+          <p style="color:#b9c7e6;font-size:11px;line-height:1.7;margin-top:26px">Nombres y credenciales tomados del sitio oficial de SN Contable; las iniciales son un recurso gráfico, no retratos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section steps" id="proceso">
+      <div class="shell">
+        <div class="steps-top reveal"><div><div class="eyebrow">Así de simple</div><h2 class="title">Menos vueltas.<br><span class="pink">Más claridad.</span></h2></div><p class="body-text">Sin procesos innecesariamente complicados. El primer paso es entender lo que tu negocio necesita y encontrar una opción adecuada.</p></div>
+        <div class="step-line"><article class="step reveal"><span class="step-count">01</span><h3>Cuéntanos tu situación</h3><p>¿Estás empezando, ya tienes ventas o necesitas apoyo con tu equipo? Partamos por ahí.</p></article><article class="step reveal"><span class="step-count">02</span><h3>Revisamos tus necesidades</h3><p>Se confirma el servicio, su alcance y las condiciones aplicables a tu empresa.</p></article><article class="step reveal"><span class="step-count">03</span><h3>Avanzamos contigo</h3><p>Con información ordenada y asesoría para gestionar las obligaciones correspondientes.</p></article></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contacto">
+      <div class="shell contact-grid">
+        <div class="contact-copy reveal"><div class="eyebrow">¿Conversemos?</div><h2 class="title">Tu próxima etapa empieza con una <span class="pink">buena conversación.</span></h2><p>Cuéntanos brevemente qué necesitas y prepara un mensaje con tus datos para enviarlo al WhatsApp de SN Contable. Sin compromisos automáticos ni reservas ficticias.</p>
+          <div class="contact-details"><a href="https://wa.me/56951827375" target="_blank" rel="noopener noreferrer"><span>◉</span>+56 9 5182 7375</a><a href="mailto:contacto@sncontable.cl"><span>✉</span>contacto@sncontable.cl</a><a href="https://www.instagram.com/sncontable/" target="_blank" rel="noopener noreferrer"><span>◎</span>@sncontable en Instagram</a></div>
+        </div>
+        <form class="contact-form reveal" id="contactForm"><h3>Cuéntanos sobre tu negocio</h3><p>Completas tus datos y te llevamos a WhatsApp con el mensaje listo.</p>
+          <div class="fields"><div class="field"><label for="nombre">Tu nombre *</label><input id="nombre" name="nombre" type="text" placeholder="¿Cómo te llamas?" autocomplete="name" required maxlength="90"></div><div class="field"><label for="telefono">Tu WhatsApp *</label><input id="telefono" name="telefono" type="tel" placeholder="+56 9…" autocomplete="tel" required maxlength="25"></div>
+          <div class="field"><label for="interes">¿Qué necesitas?</label><select id="interes" name="interes"><option>Contabilidad mensual</option><option>Declaración de renta</option><option>Remuneraciones</option><option>Formalización de empresa</option><option>Asesoría personalizada</option><option>Quiero orientación</option></select></div><div class="field"><label for="etapa">Tu etapa</label><select id="etapa" name="etapa"><option>Estoy comenzando</option><option>Ya tengo un negocio funcionando</option><option>Tengo trabajadores</option><option>Prefiero explicarlo por WhatsApp</option></select></div>
+          <div class="field full"><label for="consulta">Comentario (opcional)</label><textarea id="consulta" name="consulta" placeholder="Por ejemplo: quiero ayuda con la declaración mensual…" maxlength="500"></textarea></div></div>
+          <button class="send-btn" type="submit">Preparar mensaje por WhatsApp <span class="arrow">↗</span></button><p class="fine-print">Al pulsar se abre WhatsApp; tú decides si envías el mensaje. No incluyas RUT, claves del SII ni documentación confidencial en este formulario.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell">
+    <div class="footer-top"><div><a class="brand" href="#inicio"><svg class="brand-mark" viewBox="0 0 48 45" aria-hidden="true"><rect x="3" y="29" width="7" height="12" rx="1.3" fill="#a9dcf4"/><rect x="13" y="22" width="7" height="19" rx="1.3" fill="#ef88c3"/><rect x="23" y="15" width="7" height="26" rx="1.3" fill="#b79aec"/><rect x="33" y="6" width="7" height="35" rx="1.3" fill="#83afe6"/><path d="m4 20 11-5 9 4L41 2" stroke="#8c74d9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="brand-txt"><strong class="brand-name">SN <em>CONTABLE</em></strong><span class="brand-tag">Contabilidad a tu medida</span></span></a><p class="footer-note">Contabilidad cercana, clara y confiable para acompañarte en el crecimiento de tu negocio.</p></div><nav class="footer-links" aria-label="Enlaces del pie"><a href="#servicios">Servicios</a><a href="#orientacion">Orientación</a><a href="#planes">Planes</a><a href="#equipo">Equipo</a><a href="#contacto">Contacto</a></nav></div>
+    <div class="footer-bottom"><span>© 2026 · SN Contable · Propuesta de diseño web no oficial.</span><strong>Concepto visual basado en su identidad pública. No es su sitio web publicado.</strong></div>
+  </div></footer>
+  <script>
+    'use strict';
+    const WA = '56951827375';
+    const header = document.getElementById('header');
+    const menuBtn = document.getElementById('menuBtn');
+    function closeMenu(){header.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Abrir menú');menuBtn.textContent='☰'}
+    menuBtn.addEventListener('click',()=>{const open=header.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');menuBtn.textContent=open?'×':'☰'});
+    document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',closeMenu));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+
+    const matches={
+      start:{plan:'Plan Formalízate',price:'$49.990',unit:'pago único',text:'Creación de empresa, inicio de actividades y orientación para dar tus primeros pasos.'},
+      basic:{plan:'Plan Básico',price:'$19.990',unit:'al mes',text:'Declaración F29, revisión de movimientos y orientación contable mensual.'},
+      grow:{plan:'Plan Intermedio',price:'$34.990',unit:'al mes',text:'Contabilidad mensual con balance anual y acompañamiento para negocios en crecimiento.'},
+      team:{plan:'Plan Remuneraciones',price:'$9.990',unit:'por trabajador / mes',text:'Liquidaciones, Previred y otros documentos asociados a la gestión de tu equipo.'}
+    };
+    function selectMatch(key){
+      const data=matches[key];if(!data)return;
+      document.querySelectorAll('.finder-option').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.match===key)));
+      document.getElementById('matchPlan').textContent=data.plan;
+      document.getElementById('matchPrice').firstChild.textContent=data.price;
+      document.getElementById('matchUnit').textContent=data.unit;
+      document.getElementById('matchText').textContent=data.text;
+      document.getElementById('matchLink').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola SN Contable, vi su página y quisiera información del '+data.plan+'.');
+    }
+    document.querySelectorAll('.finder-option').forEach(b=>b.addEventListener('click',()=>selectMatch(b.dataset.match)));
+    selectMatch('start');
+
+    document.getElementById('contactForm').addEventListener('submit',e=>{
+      e.preventDefault();const get=id=>document.getElementById(id).value.trim();
+      const name=get('nombre'),phone=get('telefono');
+      if(!name||!phone){e.target.reportValidity();return}
+      const message=[
+        'Hola, SN Contable. Quisiera consultar por sus servicios.',
+        '',
+        'Nombre: '+name,
+        'WhatsApp: '+phone,
+        'Servicio de interés: '+get('interes'),
+        'Etapa del negocio: '+get('etapa'),
+        'Comentario: '+(get('consulta')||'Por conversar')
+      ].join('\n');
+      const url='https://wa.me/'+WA+'?text='+encodeURIComponent(message);
+      const win=window.open(url,'_blank','noopener,noreferrer');
+      if(!win)window.location.href=url;
+    });
+    if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('on');io.unobserve(entry.target)}}),{threshold:.08});
+      document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    }else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('on'));
+  </script>
+</body>
+</html>
